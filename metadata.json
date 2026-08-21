@@ -1,0 +1,6 @@
+{
+  "name": "Flask REST API & Client Project Suite",
+  "description": "Complete production-ready codebases and interactive deployment suite for a Python Flask REST API backend and an authenticated Flask + Bootstrap API client application with Render deployment guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
