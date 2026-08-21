@@ -423,22 +423,31 @@ python app.py`;
       {/* Crucial Notes & Troubleshooting Bento Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         
-        {/* requirements.txt Render Guide */}
+        {/* ModuleNotFoundError / Root Directory Fix for Render */}
         <div className="bg-slate-900/50 border border-emerald-500/30 rounded-2xl p-5 shadow-sm space-y-3">
           <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs font-mono">
             <Boxes className="w-4 h-4" />
-            <span>requirements.txt Fix for Render</span>
+            <span>Fix "ModuleNotFoundError: No module named 'app'"</span>
           </div>
           <p className="text-xs text-slate-300 leading-relaxed">
-            Render expects <code className="text-emerald-400 font-mono">requirements.txt</code> directly at the <strong>root level of each repository</strong> (not inside a subfolder).
+            Render threw this error because <code className="text-emerald-400 font-mono">app.py</code> was not found where Gunicorn started.
           </p>
-          <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-[11px] font-mono text-slate-300 space-y-1">
-            <span className="text-slate-500 block text-[10px]"># Render Auto-Detect Command:</span>
-            <div className="text-emerald-400">pip install -r requirements.txt</div>
+          <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-[11px] font-mono text-slate-300 space-y-1.5">
+            <div className="text-cyan-400 font-semibold">Solution 1: Render Dashboard Setting</div>
+            <p className="text-slate-400 text-[10px]">
+              If repo has a folder, in Render Service <strong>Settings &rarr; Root Directory</strong> set:
+            </p>
+            <div className="bg-slate-900 px-2 py-1 rounded text-emerald-400">python-api-backend</div>
+            
+            <div className="text-cyan-400 font-semibold pt-1">Solution 2: Push repo root directly</div>
+            <p className="text-slate-400 text-[10px]">
+              Ensure <code className="text-slate-300">app.py</code> and <code className="text-slate-300">requirements.txt</code> sit at the root of the Git repo.
+            </p>
           </div>
-          <p className="text-[11px] text-slate-400">
-            Both downloaded ZIP files already place <code className="text-slate-300 font-mono">requirements.txt</code> in the repository root.
-          </p>
+          <div className="bg-slate-950 p-2 rounded border border-slate-800 text-[10px] font-mono text-slate-400">
+            <span className="text-slate-500 block">Python Runtime pinned:</span>
+            <span className="text-cyan-300">runtime.txt (python-3.11.9)</span>
+          </div>
         </div>
 
         {/* SQLite Storage Note */}
@@ -467,6 +476,9 @@ python app.py`;
             </li>
             <li>
               <strong>CORS Verification:</strong> Ensure Project 1's <code className="text-cyan-300 font-mono">ALLOWED_ORIGINS</code> contains Project 2's Render domain without trailing slashes.
+            </li>
+            <li>
+              <strong>Start Command:</strong> Use <code className="text-cyan-300 font-mono">gunicorn app:app</code> or rely on the included <code className="text-slate-300 font-mono">Procfile</code>.
             </li>
             <li>
               <strong>Trailing Slashes:</strong> Do not include a trailing slash in <code className="text-cyan-300 font-mono">API_BASE_URL</code>.
