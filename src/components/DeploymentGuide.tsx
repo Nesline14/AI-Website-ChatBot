@@ -421,8 +421,26 @@ python app.py`;
       </div>
 
       {/* Crucial Notes & Troubleshooting Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         
+        {/* requirements.txt Render Guide */}
+        <div className="bg-slate-900/50 border border-emerald-500/30 rounded-2xl p-5 shadow-sm space-y-3">
+          <div className="flex items-center space-x-2 text-emerald-400 font-bold text-xs font-mono">
+            <Boxes className="w-4 h-4" />
+            <span>requirements.txt Fix for Render</span>
+          </div>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            Render expects <code className="text-emerald-400 font-mono">requirements.txt</code> directly at the <strong>root level of each repository</strong> (not inside a subfolder).
+          </p>
+          <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-[11px] font-mono text-slate-300 space-y-1">
+            <span className="text-slate-500 block text-[10px]"># Render Auto-Detect Command:</span>
+            <div className="text-emerald-400">pip install -r requirements.txt</div>
+          </div>
+          <p className="text-[11px] text-slate-400">
+            Both downloaded ZIP files already place <code className="text-slate-300 font-mono">requirements.txt</code> in the repository root.
+          </p>
+        </div>
+
         {/* SQLite Storage Note */}
         <div className="bg-slate-900/50 border border-amber-500/30 rounded-2xl p-5 shadow-sm space-y-3">
           <div className="flex items-center space-x-2 text-amber-400 font-bold text-xs font-mono">
@@ -441,7 +459,7 @@ python app.py`;
         <div className="bg-slate-900/50 border border-cyan-500/30 rounded-2xl p-5 shadow-sm space-y-3">
           <div className="flex items-center space-x-2 text-cyan-400 font-bold text-xs font-mono">
             <HelpCircle className="w-4 h-4" />
-            <span>Render Cold Starts & CORS Troubleshooting</span>
+            <span>Render Cold Starts & CORS</span>
           </div>
           <ul className="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
             <li>
