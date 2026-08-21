@@ -39,8 +39,17 @@ class Product(db.Model):
 
 def create_app():
     app = Flask(__name__)
-    database_url = os.environ.get("DATABASE_URL", "sqlite:///instance/database.db")
-    if database_url and database_url.startswith("postgres://"):
+    
+    # Base directory for absolute paths
+    basedir = os.path.abspath(os.path.dirname(__file__))
+    instance_dir = os.path.join(basedir, "instance")
+    os.makedirs(instance_dir, exist_ok=True)
+    default_sqlite_path = os.path.join(instance_dir, "database.db")
+
+    database_url = os.environ.get("DATABASE_URL")
+    if not database_url:
+        database_url = f"sqlite:///{default_sqlite_path}"
+    elif database_url.startswith("postgres://"):
         database_url = database_url.replace("postgres://", "postgresql://", 1)
 
     app.config["SQLALCHEMY_DATABASE_URI"] = database_url
